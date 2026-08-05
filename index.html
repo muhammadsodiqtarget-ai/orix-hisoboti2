@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orix Consulting — Oylik Hisobot</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d12;
+    --card:#12161d;
+    --card-border:rgba(255,255,255,0.08);
+    --text:#f5f5f7;
+    --muted:#9aa3af;
+    --purple:#a78bfa;
+    --blue:#60a5fa;
+    --green:#4ade80;
+    --gold:#f5b942;
+    --pink:#f472b6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,.serif{font-family:'Playfair Display',serif;}
+  .section{max-width:1100px;margin:0 auto;padding:80px 24px;}
+  .hero{
+    min-height:90vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    background:radial-gradient(circle at 20% 20%, rgba(96,165,250,0.12), transparent 40%),
+               radial-gradient(circle at 80% 80%, rgba(74,222,128,0.10), transparent 40%);
+    padding:40px 20px;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--card-border);
+    padding:8px 18px;border-radius:999px;
+    font-size:13px;letter-spacing:1px;color:var(--muted);
+    margin-bottom:32px;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);}
+  .hero h1{font-size:56px;font-weight:900;line-height:1.15;}
+  .hero .accent1{color:var(--blue);}
+  .hero .accent2{background:linear-gradient(90deg,var(--blue),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero .x{font-family:'Inter';font-weight:300;font-size:44px;color:var(--muted);margin:0 12px;}
+  .hero p.sub{color:var(--muted);font-size:18px;margin-top:24px;max-width:600px;}
+  .date-pill{
+    margin-top:32px;border:1px solid var(--card-border);
+    padding:12px 28px;border-radius:12px;color:var(--muted);font-size:15px;
+  }
+  .scroll-hint{margin-top:60px;color:var(--muted);font-size:14px;}
+  .eyebrow{
+    text-align:center;color:var(--blue);font-size:13px;letter-spacing:2px;
+    font-weight:600;text-transform:uppercase;margin-bottom:12px;
+  }
+  .section h2{text-align:center;font-size:40px;margin-bottom:48px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  @media(max-width:800px){.grid3{grid-template-columns:1fr;}.grid2{grid-template-columns:1fr;}.hero h1{font-size:34px;}.hero .x{display:block;margin:8px 0;}}
+  .card{
+    background:var(--card);border:1px solid var(--card-border);
+    border-radius:20px;padding:36px 28px;text-align:center;
+  }
+  .card .num{font-family:'Playfair Display',serif;font-weight:900;font-size:48px;}
+  .card .label{color:var(--text);margin-top:12px;font-weight:500;}
+  .card .sub{color:var(--muted);font-size:13px;margin-top:4px;}
+  .c-purple{color:var(--purple);}
+  .c-blue{color:var(--blue);}
+  .c-green{color:var(--green);}
+  .c-gold{color:var(--gold);}
+  .c-pink{color:var(--pink);}
+  .social-card{
+    background:linear-gradient(145deg, rgba(255,255,255,0.03), transparent);
+    border:1px solid var(--card-border);border-radius:20px;padding:32px;
+  }
+  .social-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-weight:700;font-size:18px;}
+  .social-head .icon{
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:20px;background:rgba(255,255,255,0.06);
+  }
+  .social-card .growth{font-family:'Playfair Display',serif;font-weight:900;font-size:38px;color:var(--green);}
+  .social-card .range{color:var(--muted);margin-top:8px;}
+  .social-card .range b{color:var(--text);}
+  .funnel-card{
+    background:var(--card);border:1px solid var(--card-border);border-radius:20px;
+    padding:36px;margin-bottom:24px;
+  }
+  .funnel-card .fh{font-weight:700;font-size:20px;margin-bottom:4px;}
+  .funnel-card .fsub{color:var(--muted);font-size:14px;margin-bottom:28px;}
+  .fstep{margin-bottom:20px;}
+  .fstep-top{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:500;}
+  .fstep-top .val{font-family:'Playfair Display',serif;font-weight:900;font-size:22px;color:var(--blue);}
+  .bar-bg{background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;height:38px;}
+  .bar-fill{
+    height:100%;display:flex;align-items:center;padding-left:14px;color:#0a0d12;font-weight:700;font-size:13px;
+    background:linear-gradient(90deg,#60a5fa,#93c5fd);border-radius:10px;
+  }
+  .bar-fill.green{background:linear-gradient(90deg,#34d399,#6ee7b7);}
+  .bar-fill.pink{background:linear-gradient(90deg,#f472b6,#f9a8d4);}
+  .tasks{background:var(--card);border:1px solid var(--card-border);border-radius:20px;overflow:hidden;}
+  .task-row{
+    display:flex;align-items:flex-start;gap:14px;padding:18px 28px;
+    border-bottom:1px solid var(--card-border);
+  }
+  .task-row:last-child{border-bottom:none;}
+  .task-row .check{color:var(--green);font-weight:900;font-size:18px;margin-top:2px;}
+  .note{
+    max-width:1100px;margin:0 auto 40px auto;padding:0 24px;
+    color:var(--muted);font-size:13px;text-align:center;font-style:italic;
+  }
+  .footer{text-align:center;color:var(--muted);padding:60px 24px;font-size:14px;border-top:1px solid var(--card-border);}
+  .footer b{color:var(--text);}
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge"><span class="dot"></span> OYLIK NATIJALAR HISOBOTI</div>
+    <h1>
+      <span class="accent1">52</span> <span class="accent2">Agency</span>
+      <span class="x">×</span>
+      <span>Orix Consulting</span>
+    </h1>
+    <p class="sub">Meta Ads, Telegram va Instagram orqali qurilgan to'liq marketing tizimi</p>
+    <div class="date-pill">Iyul 10 — Avgust 5, 2026</div>
+    <div class="scroll-hint">↓ Natijalarni ko'rish</div>
+  </div>
+
+  <!-- UMUMIY NATIJALAR -->
+  <div class="section">
+    <div class="eyebrow">Umumiy natijalar</div>
+    <h2>Nima erishdik</h2>
+    <div class="grid3" style="margin-bottom:20px;">
+      <div class="card">
+        <div class="num c-purple">906K</div>
+        <div class="label">Odam reklamani ko'rdi</div>
+        <div class="sub">Meta orqali</div>
+      </div>
+      <div class="card">
+        <div class="num c-blue">113</div>
+        <div class="label">Bevosita murojaat</div>
+        <div class="sub">DM va xabarlar</div>
+      </div>
+      <div class="card">
+        <div class="num c-green">328</div>
+        <div class="label">Sifatli lead</div>
+        <div class="sub">Meta Form orqali</div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="num c-gold">$583.89</div>
+        <div class="label">Jami reklama xarajati</div>
+      </div>
+      <div class="card">
+        <div class="num c-green">$0.64</div>
+        <div class="label">1 lead narxi (o'rtacha)</div>
+      </div>
+      <div class="card">
+        <div class="num c-blue">153</div>
+        <div class="label">Google forma zayavkalari</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOT LEADLARI (CSV asosida) -->
+  <div class="section">
+    <div class="eyebrow">Bot orqali kelgan leadlar</div>
+    <h2>CSV ma'lumotlari (tekshirilgan)</h2>
+    <div class="grid3">
+      <div class="card">
+        <div class="num c-pink">43</div>
+        <div class="label">Telegram so'rovnoma</div>
+        <div class="sub">bot orqali javob berganlar</div>
+      </div>
+      <div class="card">
+        <div class="num c-pink">85</div>
+        <div class="label">Funnel ro'yxatdan o'tish</div>
+        <div class="sub">shundan 59 tasi "completed"</div>
+      </div>
+      <div class="card">
+        <div class="num c-pink">128</div>
+        <div class="label">Jami bot lead</div>
+        <div class="sub">10.07 – 05.08.2026</div>
+      </div>
+    </div>
+    <div class="funnel-card" style="margin-top:24px;">
+      <div class="fh">🤖 Funnel bot bosqichlari</div>
+      <div class="fsub">Ro'yxatdan o'tishdan yakunlanishgacha (85 tadan)</div>
+      <div class="fstep">
+        <div class="fstep-top"><span>Botga kirgan / boshlagan</span><span class="val">85</span></div>
+        <div class="bar-bg"><div class="bar-fill pink" style="width:100%">100%</div></div>
+      </div>
+      <div class="fstep">
+        <div class="fstep-top"><span>To'liq yakunlagan ("completed")</span><span class="val">59</span></div>
+        <div class="bar-bg"><div class="bar-fill green" style="width:69%">69%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IJTIMOIY TARMOQLAR -->
+  <div class="section">
+    <div class="eyebrow">Ijtimoiy tarmoqlar</div>
+    <h2>Auditoriya o'sishi</h2>
+    <div class="grid2">
+      <div class="social-card">
+        <div class="social-head"><div class="icon">📷</div> Instagram</div>
+        <div class="growth">+629</div>
+        <div class="range">20,280 → <b>20,374</b> obunachi <span style="display:block;font-size:12px;">(vebinar kunlarida 20,400 gacha chiqqan)</span></div>
+      </div>
+      <div class="social-card">
+        <div class="social-head"><div class="icon">✈️</div> Telegram</div>
+        <div class="growth">+376</div>
+        <div class="range">868 → <b>1,141</b> obunachi <span style="display:block;font-size:12px;">(vebinar kunlarida 1,244 gacha chiqqan)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VORONKA -->
+  <div class="section">
+    <div class="eyebrow">Marketing voronka</div>
+    <h2>Odamlar qanday keldi</h2>
+
+    <div class="funnel-card">
+      <div class="fh">📝 Google Forma → Vebinar Voronkasi</div>
+      <div class="fsub">So'rovnomadan vebinar oxirigacha bo'lgan yo'l</div>
+
+      <div class="fstep">
+        <div class="fstep-top"><span>Google formaga zayavka</span><span class="val">153</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:100%">100%</div></div>
+      </div>
+
+      <div class="fstep">
+        <div class="fstep-top"><span>Vebinar 1-kun ishtirokchisi</span><span class="val">~108</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:71%">71%</div></div>
+      </div>
+
+      <div class="fstep">
+        <div class="fstep-top"><span>Vebinar 2-kun ishtirokchisi</span><span class="val">~60</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:39%">39%</div></div>
+      </div>
+
+      <div class="fstep">
+        <div class="fstep-top"><span>Vebinar 3-kun ishtirokchisi ✓</span><span class="val">~40</span></div>
+        <div class="bar-bg"><div class="bar-fill green" style="width:26%">26%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BAJARILGAN ISHLAR -->
+  <div class="section">
+    <div class="eyebrow">Bajarilgan ishlar</div>
+    <h2>Shu oyda nima qildik</h2>
+    <div class="tasks">
+      <div class="task-row"><div class="check">✓</div><div>Zapusk plani tuzildi</div></div>
+      <div class="task-row"><div class="check">✓</div><div>Instagram story va postlar joylandi</div></div>
+      <div class="task-row"><div class="check">✓</div><div>Telegram kanalda progrev qilib borildi</div></div>
+      <div class="task-row"><div class="check">✓</div><div>3 kunlik vebinar strukturasi tuzildi</div></div>
+      <div class="task-row"><div class="check">✓</div><div>Vebinar 1-kuniga 107–108 ga yaqin odam kirdi</div></div>
+      <div class="task-row"><div class="check">✓</div><div>Vebinar 2-kuniga 60 taga yaqin odam kirdi</div></div>
+      <div class="task-row"><div class="check">✓</div><div>Vebinar 3-kuniga 38–40 ta atrofida odam kuzatildi</div></div>
+      <div class="task-row"><div class="check">✓</div><div>Google formaga umumiy 153 ta zayavka kelib tushdi</div></div>
+      <div class="task-row"><div class="check">✓</div><div>Top universitetlarga ishlaydigan VSL plani tuzildi</div></div>
+      <div class="task-row"><div class="check">✓</div><div>Bot orqali 128 ta lead qayd etildi (43 so'rovnoma + 85 funnel)</div></div>
+    </div>
+  </div>
+
+  <div class="note">* "Umumiy natijalar" bo'limidagi Meta Ads raqamlari boshqa manbadan olingan va bu hisobotda qayta tekshirilmagan. "Bot orqali kelgan leadlar" bo'limi CSV fayllar asosida hisoblangan.</div>
+
+  <div class="footer">
+    52 Agency × <b>Orix Consulting</b><br>
+    Oylik Natijalar Hisoboti · Iyul–Avgust 2026
+  </div>
+
+</body>
+</html>
